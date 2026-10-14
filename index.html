@@ -401,7 +401,7 @@
     </div>
     <div>
         <footer>
-            <p>&copy; 2026 Anderson Carlos Maciel. Open Source. Contribua com qualquer quantia: PIX 038.870.999-58</p>
+            <p>Desenvolvido por Anderson Carlos Maciel. Apoie este projeto e estudos! PIX 038.870.999-58</p>
         </footer>
     </div>
 </div>
@@ -586,17 +586,23 @@ function handleWordClick(element) {
 }
 
 function checkAnswer() {
-    if (userSelectedWords.length === 0) return;
+    const feedback = document.getElementById("feedback");
+
+    if (userSelectedWords.length === 0) {
+        feedback.className = "feedback-message feedback-wrong";
+        feedback.innerHTML = "<strong>⚠️ Achtung:</strong> Selecione ao menos uma palavra antes de verificar.";
+        feedback.style.display = "block";
+        return;
+    }
 
     const currentQ = questions[currentQuestionIndex];
     const userAnswer = userSelectedWords.join(" ");
     const correctAnswer = currentQ.gr;
 
-    const feedback = document.getElementById("feedback");
-
     if (userAnswer === correctAnswer) {
         feedback.className = "feedback-message feedback-correct";
         feedback.innerHTML = "<strong>✨ Richtig! (Correto!)</strong><br>Excelente domínio da língua alemã e do pensamento germânico.";
+        feedback.style.display = "block";
         
         if (!answerChecked) {
             score += 10;
@@ -606,6 +612,7 @@ function checkAnswer() {
     } else {
         feedback.className = "feedback-message feedback-wrong";
         feedback.innerHTML = `<strong>❌ Falsch! (Incorreto)</strong><br>A ordem correta em Alemão é:<span class="correct-text">${correctAnswer}</span>`;
+        feedback.style.display = "block";
         answerChecked = true;
     }
 }
